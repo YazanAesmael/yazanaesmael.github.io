@@ -1,38 +1,39 @@
 ---
 name: Cutaway
 tagline: A video editor you can talk to. The agent works the same timeline you do — with the same tools — and every frame it touches is still yours to change.
-summary: Every competitor is one thing or the other. CapCut is a manual timeline; the AI tools are one-shot generators you can't fix. Cutaway is both — a conversational agent holding the same 16-tool editing surface as the manual editor, on top of a rendering engine that runs entirely on the device. iPhone, Android and desktop from one Kotlin Multiplatform core.
+summary: Every competitor is one thing or the other. CapCut is a manual timeline; the AI tools are one-shot generators you can't fix. Cutaway is both — a conversational agent holding the same editing surface as the manual editor, on top of a rendering engine that runs entirely on the device. iPhone, Android and desktop from one Kotlin Multiplatform core.
 role: Solo — apps, agent, rendering engine, server, and the marketing site
-status: Launching soon · App Store first, Android to follow
-statusKind: development
+status: Live on the App Store (iPhone & iPad) · Mac app on cutaway.design
+statusKind: live
 year: '2026'
 platforms: [iOS, Android, Desktop]
-tier: 4
+tier: 2
 stack:
   [
     Kotlin Multiplatform,
     Compose Multiplatform,
-    Koog agent,
     MediaCodec + OpenGL,
     AVFoundation + Metal,
     Ktor + PostgreSQL,
     SQLDelight,
   ]
 metrics:
-  - 13-module architecture — iOS, Android and desktop from one shared core
-  - 16 agent tools spanning the same surface as the manual editor
-  - Editing runs on-device — only the model conversation leaves the phone
-  - 18 LUT filters · 15 transitions · keyframable transforms
+  - iPhone, iPad, Android and Mac from one shared Kotlin core
+  - 100+ agent tools spanning the same surface as the manual editor
+  - Rendering runs on-device — footage is never uploaded to a render pipeline
+  - Keyframes, filters, transitions, green screen and object cut-outs
 links:
+  - label: App Store
+    url: https://apps.apple.com/app/id6799499137
   - label: Website
     url: https://cutaway.design
 highlights:
-  - The agent is a collaborator, not a generator. It holds 16 tools across the same surface a person uses — inspect the project, probe individual frames, transcribe a clip, apply arbitrary edits, generate music, sound effects and voiceover, tune caption motion and timing, and mix clip, music and master volume. You talk to it, and anything it decides is still editable by hand afterwards.
+  - The agent is a collaborator, not a generator. It holds more than a hundred tools across the same surface a person uses — inspect the project, probe individual frames, transcribe a clip, apply arbitrary edits, generate music, sound effects and voiceover, tune caption motion and timing, and mix clip, music and master volume. You talk to it, and anything it decides is still editable by hand afterwards.
   - One codebase, three clients — Android, iOS and a desktop JVM app — with adaptive layouts and platform-specific seams rather than a lowest-common-denominator UI. Every client module targets all three.
   - The whole editing engine runs on-device behind a single expect/actual seam — MediaCodec, EGL and OpenGL on Android; AVAssetReader/Writer with a Metal-backed CIContext on iOS — so footage is never uploaded to a render pipeline.
   - The agent watches the footage rather than reading a transcript. It samples frames and looks at them, so it works on video with no dialogue at all, and transcribes only where there is speech worth cutting on.
   - A reel is a document of intent, not a file. It names media and ranges; source footage is immutable, so "make that yellow instead" is a re-render rather than a redo, and a long conversation never degrades its own footage.
-  - A Ktor and PostgreSQL service — written in the same codebase, sharing the domain model with the apps — keeps model credentials off the device and handles anonymous-first identity and credit metering, so a fresh install works before anyone signs in.
+  - A Ktor and PostgreSQL service — written in the same codebase, sharing the domain model with the apps — keeps model credentials off the device, owns every prompt and model choice, and handles anonymous-first identity and credit metering, so a fresh install works before anyone signs in.
 ---
 
 ## Overview
@@ -62,8 +63,8 @@ problem long before it is a product one.
 
 ## How I approached it
 
-**The agent gets the editor's tools, not a special path.** Sixteen tools cover the
-same surface a person works with: reading the project and individual ranges,
+**The agent gets the editor's tools, not a special path.** More than a hundred tools
+cover the same surface a person works with: reading the project and individual ranges,
 probing frames, transcribing a clip, applying edits, generating music, sound
 effects and voiceover, setting caption motion and timing, and mixing clip, music
 and master volume. There is no "agent mode" that produces something the timeline
@@ -100,6 +101,7 @@ and meters credits. Nothing secret ships in the binary.
 
 ## Where it stands
 
-Android works end to end — record or import, talk to the agent, get a rendered reel,
-export to the gallery — iOS runs on device, and the desktop build runs on macOS.
-It's in the store-readiness stretch now: **App Store first, Android to follow.**
+Cutaway is live on the App Store for iPhone and iPad, and the Mac app is a signed,
+notarized download on [cutaway.design](https://cutaway.design). Android works end to
+end — record or import, talk to the agent, get a rendered reel, export to the
+gallery — and isn't on a store yet.

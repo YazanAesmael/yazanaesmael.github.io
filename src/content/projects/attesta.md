@@ -7,7 +7,7 @@ status: Live on the App Store (v1.3.9)
 statusKind: live
 year: 2025 – present
 platforms: [iPhone, iPad, Mac]
-tier: 3
+tier: 4
 stack:
   [
     Kotlin Multiplatform,

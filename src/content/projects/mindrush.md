@@ -7,7 +7,7 @@ status: Live on the App Store and Google Play
 statusKind: live
 year: '2026'
 platforms: [iOS, Android]
-tier: 2
+tier: 3
 stack:
   [
     Kotlin Multiplatform,
