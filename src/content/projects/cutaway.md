@@ -15,12 +15,15 @@ stack:
     MediaCodec + OpenGL,
     AVFoundation + Metal,
     Ktor + PostgreSQL,
+    Google Cloud Run,
     SQLDelight,
   ]
 metrics:
   - iPhone, iPad, Android and Mac from one shared Kotlin core
   - 100+ agent tools spanning the same surface as the manual editor
   - Rendering runs on-device — footage is never uploaded to a render pipeline
+  - Own Ktor + PostgreSQL server on Google Cloud Run runs every AI call, credit and payment
+  - 34,000+ automated tests across the apps and the server
   - Keyframes, filters, transitions, green screen and object cut-outs
 links:
   - label: App Store
@@ -33,7 +36,7 @@ highlights:
   - The whole editing engine runs on-device behind a single expect/actual seam — MediaCodec, EGL and OpenGL on Android; AVAssetReader/Writer with a Metal-backed CIContext on iOS — so footage is never uploaded to a render pipeline.
   - The agent watches the footage rather than reading a transcript. It samples frames and looks at them, so it works on video with no dialogue at all, and transcribes only where there is speech worth cutting on.
   - A reel is a document of intent, not a file. It names media and ranges; source footage is immutable, so "make that yellow instead" is a re-render rather than a redo, and a long conversation never degrades its own footage.
-  - A Ktor and PostgreSQL service — written in the same codebase, sharing the domain model with the apps — keeps model credentials off the device, owns every prompt and model choice, and handles anonymous-first identity and credit metering, so a fresh install works before anyone signs in.
+  - The whole product runs on my own Ktor and PostgreSQL server on Google Cloud Run, written in the same codebase and sharing the domain model with the apps. Every AI call goes through one endpoint, and the server owns every prompt, picks the model and routes it to the vendor, so the app never holds a prompt or a key. It also runs anonymous-first identity, credit metering, App Store and web subscriptions, long-running AI jobs, and remote switches that turn a feature off or ask users to update without an app release.
 ---
 
 ## Overview
@@ -94,10 +97,14 @@ offscreen through a `GraphicsLayer` and composited at bake time, so the export
 matches the preview exactly. The privacy claim is a consequence of the architecture,
 not a policy.
 
-**Keys off the device.** A Ktor and PostgreSQL service, written in the same
-codebase and sharing the domain model with the apps, holds the model credentials,
-mints anonymous-first identities so a fresh install works before anyone signs in,
-and meters credits. Nothing secret ships in the binary.
+**A server that owns the AI.** Cutaway runs on my own Ktor and PostgreSQL server on
+Google Cloud Run, written in the same codebase and sharing the domain model with the
+apps. Every model call goes through one endpoint: the app sends what it wants done and
+the facts, and the server owns the prompt, picks the model and routes it to the vendor,
+so changing a model or a prompt never needs an app release. The same server mints
+anonymous-first identities so a fresh install works before anyone signs in, meters
+credits, verifies App Store and web subscriptions, runs long AI jobs, and carries the
+switches that turn a feature off or ask users to update. Nothing secret ships in the binary.
 
 ## Where it stands
 
